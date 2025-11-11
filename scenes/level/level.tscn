@@ -1,0 +1,108 @@
+[gd_scene load_steps=9 format=3 uid="uid://c04ehusorddif"]
+
+[ext_resource type="PackedScene" uid="uid://cn8tonl40cec0" path="res://scenes/objects/paddle.tscn" id="1_h3e3j"]
+[ext_resource type="Script" uid="uid://dv2j4sa5sumpy" path="res://scenes/level/level.gd" id="1_i166f"]
+[ext_resource type="PackedScene" uid="uid://eu4bohk6y3qg" path="res://scenes/objects/ball.tscn" id="3_hnne4"]
+[ext_resource type="Texture2D" uid="uid://b2ywckl7feyyj" path="res://graphics/line.png" id="4_qkmgm"]
+[ext_resource type="PackedScene" uid="uid://lfbgwlgeamlc" path="res://scenes/objects/wall.tscn" id="5_hnne4"]
+[ext_resource type="PackedScene" uid="uid://cerct4bpyanw8" path="res://scenes/objects/paddle 2.tscn" id="6_vpf64"]
+[ext_resource type="PackedScene" uid="uid://paw2r2wwlgse" path="res://scenes/zones/point_zone.tscn" id="7_wcngd"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wcngd"]
+font_color = Color(0, 0, 0, 1)
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_i166f")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(577, 326)
+
+[node name="Paddle" parent="." instance=ExtResource("1_h3e3j")]
+position = Vector2(20, 306)
+
+[node name="ball" parent="." instance=ExtResource("3_hnne4")]
+position = Vector2(576, 303)
+
+[node name="Line" type="Sprite2D" parent="."]
+position = Vector2(576, 46)
+scale = Vector2(0.3, 0.51875)
+texture = ExtResource("4_qkmgm")
+
+[node name="Line2" type="Sprite2D" parent="."]
+position = Vector2(576, 146)
+scale = Vector2(0.3, 0.51875)
+texture = ExtResource("4_qkmgm")
+
+[node name="Line3" type="Sprite2D" parent="."]
+position = Vector2(576, 246)
+scale = Vector2(0.3, 0.51875)
+texture = ExtResource("4_qkmgm")
+
+[node name="Line4" type="Sprite2D" parent="."]
+position = Vector2(576, 346)
+scale = Vector2(0.3, 0.51875)
+texture = ExtResource("4_qkmgm")
+
+[node name="Line5" type="Sprite2D" parent="."]
+position = Vector2(576, 446)
+scale = Vector2(0.3, 0.51875)
+texture = ExtResource("4_qkmgm")
+
+[node name="Line6" type="Sprite2D" parent="."]
+position = Vector2(576, 627.25)
+scale = Vector2(0.3, 0.284375)
+texture = ExtResource("4_qkmgm")
+
+[node name="Line7" type="Sprite2D" parent="."]
+position = Vector2(576, 546)
+scale = Vector2(0.3, 0.51875)
+texture = ExtResource("4_qkmgm")
+
+[node name="wall1" parent="." instance=ExtResource("5_hnne4")]
+position = Vector2(2, -1)
+
+[node name="wall2" parent="." instance=ExtResource("5_hnne4")]
+position = Vector2(1, 626)
+
+[node name="Paddle2" parent="." instance=ExtResource("6_vpf64")]
+position = Vector2(1132, 306)
+
+[node name="zone_2" parent="." instance=ExtResource("7_wcngd")]
+position = Vector2(0, -26)
+
+[node name="zone_1" parent="." instance=ExtResource("7_wcngd")]
+position = Vector2(1147, -26)
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="player1score" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 10.0
+offset_right = 200.0
+offset_bottom = 23.0
+text = "score:"
+label_settings = SubResource("LabelSettings_wcngd")
+
+[node name="player1score2" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 1064.0
+offset_right = 1149.0
+offset_bottom = 23.0
+text = "score:"
+label_settings = SubResource("LabelSettings_wcngd")
+
+[node name="Button" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 557.0
+offset_top = -5.0
+offset_right = 594.0
+offset_bottom = 26.0
+text = "Exit"
+
+[connection signal="point_scored" from="zone_2" to="." method="_on_zone_2_point_scored"]
+[connection signal="point_scored" from="zone_1" to="." method="_on_zone_1_point_scored"]
+[connection signal="pressed" from="Control/Button" to="." method="_on_button_pressed"]

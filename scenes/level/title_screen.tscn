@@ -1,0 +1,77 @@
+[gd_scene load_steps=4 format=3 uid="uid://df357g7jnm5t2"]
+
+[ext_resource type="Script" uid="uid://c6p2jtpqplmoq" path="res://scenes/level/title_screen.gd" id="1_ak2if"]
+[ext_resource type="Texture2D" uid="uid://26hnnb1ipc8t" path="res://graphics/ball.png" id="2_ig5kc"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hd86q"]
+font_size = 150
+
+[node name="TitleScreen" type="Node2D"]
+script = ExtResource("1_ak2if")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(574, 324)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(571.5, 319.5)
+scale = Vector2(72.4375, 40.9375)
+texture = ExtResource("2_ig5kc")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Pong"
+label_settings = SubResource("LabelSettings_hd86q")
+
+[node name="Button" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 253.0
+offset_right = 84.0
+offset_bottom = 284.0
+text = "2-Player"
+flat = true
+
+[node name="Button2" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 304.0
+offset_right = 84.0
+offset_bottom = 335.0
+text = "1-Player"
+flat = true
+
+[node name="Label2" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 744.0
+offset_top = 368.0
+offset_right = 810.0
+offset_bottom = 391.0
+text = "Controls:
+Player 1:
+Up = W
+Down = S
+
+Player 2:
+Up = Up key
+Down = Down key"
+
+[node name="ExitButton" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 345.0
+offset_right = 52.0
+offset_bottom = 376.0
+text = "Exit"
+flat = true
+
+[connection signal="pressed" from="Control/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Control/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Control/ExitButton" to="." method="_on_exit_button_pressed"]
